@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OnlyUsedTesla • Conversion Flow Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="landing">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Conversion Flow Demo (grayscale)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="create-ad.html">Create Ad</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Homepage → Create Ad → Buy Ad (demo)</h1>
+        <p class="muted">
+          This is a lightweight prototype you can upload to GitHub to show your devs the conversion journey.
+          It uses <strong>placeholders</strong> (localStorage) for auth, the ad form, package selection, and checkout.
+        </p>
+
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><span class="step-label">Create ad draft</span></div>
+          <div class="step"><span class="step-num">2</span><span class="step-label">Pick package</span></div>
+          <div class="step"><span class="step-num">3</span><span class="step-label">Pay & publish</span></div>
+        </div>
+
+        <div class="notice">
+          <div class="notice-title">Conversion tip baked into the flow</div>
+          <div class="notice-body">
+            Users can start the ad <em>before</em> signing in (reduces friction). Auth happens right before package/checkout.
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="create-ad.html?accountType=private" id="ctaPrivate">Start as Private Seller</a>
+          <a class="btn" href="create-ad.html?accountType=dealer" id="ctaDealer">Start as Dealer</a>
+          <a class="btn ghost" href="auth.html?redirect=create-ad.html">Sign in</a>
+        </div>
+
+        <div class="fineprint">
+          Checkout demo URL used: <span class="mono">https://adamqureshi.com/onlyusedtesla-checkout-demo/</span>
+        </div>
+      </div>
+
+      <div class="hero-card card">
+        <h2 class="card-title">What this demo includes</h2>
+        <ul class="list">
+          <li>Simple landing (this page) with start CTAs</li>
+          <li>Ad creation form (draft saved to localStorage)</li>
+          <li>Auth screen (magic link + password — simulated)</li>
+          <li>Package selection (Basic / Featured / Premium)</li>
+          <li>Checkout step that opens your existing checkout demo page</li>
+          <li>Success page with summary + “start another ad”</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h3 class="small-title">Demo buttons</h3>
+        <div class="stack">
+          <a class="btn" href="create-ad.html">Go to Create Ad</a>
+          <a class="btn" href="packages.html">Go to Packages</a>
+          <a class="btn" href="checkout.html">Go to Checkout</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How to use this with your real homepage</h2>
+      <p class="muted">
+        On your real homepage, you’d wire a CTA like <strong>“Create Ad”</strong> to:
+        <span class="mono">/create-ad</span> (or the equivalent route).
+        This demo is intentionally plain so your devs can focus on the funnel logic.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Best-practice funnel</div>
+          <p class="muted">
+            Let users start the form as a guest → ask for email/login only when they’re ready to publish/pay.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Tracking hooks</div>
+          <p class="muted">
+            Every step fires a <span class="mono">track()</span> event (stub). Swap it for GA4 / Segment / PostHog.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">Simple state</div>
+          <p class="muted">
+            Draft + package stored in <span class="mono">localStorage</span> to simulate a real backend.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© OnlyUsedTesla • Demo assets</div>
+      <div class="muted">No backend • No real payments • Grayscale UI</div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

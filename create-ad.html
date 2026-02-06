@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Ad • OnlyUsedTesla Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="create-ad">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Create Ad (Demo)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="create-ad.html">Create Ad</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Create your ad</h1>
+      <p class="muted">
+        This step intentionally works as a <strong>guest</strong>. We’ll ask for sign-in right before package/checkout.
+      </p>
+    </div>
+
+    <div class="progress" aria-label="Progress">
+      <div class="progress-item active">
+        <div class="dot"></div>
+        <div class="label">Ad details</div>
+      </div>
+      <div class="progress-item">
+        <div class="dot"></div>
+        <div class="label">Package</div>
+      </div>
+      <div class="progress-item">
+        <div class="dot"></div>
+        <div class="label">Checkout</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <form class="card form" id="adForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="accountType">Account type</label>
+            <select id="accountType" name="accountType">
+              <option value="private">Private seller</option>
+              <option value="dealer">Dealer</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="listingType">Listing type</label>
+            <select id="listingType" name="listingType">
+              <option value="for-sale">For sale</option>
+              <option value="lease-takeover">Lease takeover</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="model">Model</label>
+            <select id="model" name="model" required>
+              <option value="">Select…</option>
+              <option value="Model S">Model S</option>
+              <option value="Model 3">Model 3</option>
+              <option value="Model X">Model X</option>
+              <option value="Model Y">Model Y</option>
+              <option value="Cybertruck">Cybertruck</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="year">Year</label>
+            <input id="year" name="year" type="number" min="2008" max="2030" placeholder="e.g. 2021" required />
+          </div>
+
+          <div class="field">
+            <label for="mileage">Mileage</label>
+            <input id="mileage" name="mileage" type="number" min="0" step="1" placeholder="e.g. 32000" />
+          </div>
+
+          <div class="field">
+            <label for="price">Price (USD)</label>
+            <input id="price" name="price" type="number" min="0" step="100" placeholder="e.g. 34900" />
+          </div>
+
+          <div class="field">
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text" placeholder="City, State" />
+          </div>
+
+          <div class="field">
+            <label for="headline">Headline</label>
+            <input id="headline" name="headline" type="text" placeholder="e.g. 2021 Model 3 Long Range • FSD • Clean" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="6" placeholder="Add key details: condition, options, service history, why you’re selling…"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photos">Photos (placeholder)</label>
+          <input id="photos" name="photos" type="file" multiple />
+          <div class="hint">For demo: we only store the file names (not the images).</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="button" id="saveDraft">Save draft</button>
+          <button class="btn primary" type="submit">Save & Continue</button>
+        </div>
+
+        <div class="fineprint">
+          Next step requires an account. We’ll prompt for email sign-in if you’re not logged in.
+        </div>
+      </form>
+
+      <aside class="card sidebar">
+        <h2 class="card-title">Preview (text only)</h2>
+        <div class="preview" id="previewBox">
+          <div class="preview-title" id="prevHeadline">Your headline…</div>
+          <div class="preview-meta" id="prevMeta">Model • Year • Location</div>
+          <div class="preview-price" id="prevPrice">$—</div>
+          <div class="preview-body" id="prevDesc">Your description preview will appear here.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="small-title">Why this step is first</h3>
+        <p class="muted">
+          If your current journey forces auth immediately, you may be losing people.
+          This pattern collects intent first, then asks for login only when needed.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Demo funnel • Step 1 of 3</div>
+      <div class="muted">Ad draft saved locally</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

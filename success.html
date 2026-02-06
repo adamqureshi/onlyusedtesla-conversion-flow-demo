@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Success • OnlyUsedTesla Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="success">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Success (Demo)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="create-ad.html">Create Ad</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="success">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h1>Your ad is ready</h1>
+      <p class="muted">
+        Payment is marked as <strong>paid (demo)</strong>. In production this would be driven by your payment webhook.
+      </p>
+
+      <div class="card success-card">
+        <h2 class="card-title">Summary</h2>
+        <div class="summary" id="successSummary">
+          <div class="muted">Loading…</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="actions">
+          <a class="btn primary" href="index.html">Start another ad</a>
+          <a class="btn" href="create-ad.html">Edit this ad</a>
+        </div>
+      </div>
+
+      <div class="notice">
+        <div class="notice-title">Hand-off to devs</div>
+        <div class="notice-body">
+          This page should be shown only after payment confirmation (webhook + session verification).
+          It’s also a great place to upsell add-ons (photos, boost, dealer bundle, etc.).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Demo funnel • Success</div>
+      <div class="muted">State stored in localStorage</div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

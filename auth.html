@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in • OnlyUsedTesla Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="auth">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Auth (Demo)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="create-ad.html">Create Ad</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auth-layout">
+      <div class="auth-copy">
+        <h1>Welcome back</h1>
+        <p class="muted">
+          Sign in to your OnlyUsedTesla account and continue where you left off.
+          (This screen is simulated; no real emails are sent.)
+        </p>
+
+        <div class="notice">
+          <div class="notice-title">Developer note</div>
+          <div class="notice-body">
+            In production, replace this with Auth0 / passwordless magic links.
+            The redirect behavior here mirrors a typical auth flow.
+          </div>
+        </div>
+      </div>
+
+      <div class="card auth-card">
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" type="email" placeholder="name@email.com" required />
+        </div>
+
+        <button class="btn primary w-full" id="sendMagic">Send Magic Link</button>
+
+        <div class="muted center tiny">
+          Don’t have an account? Register as
+          <a href="#" id="regPrivate">Private Seller</a> ·
+          <a href="#" id="regDealer">Dealer</a>
+        </div>
+
+        <div class="divider with-text"><span>or</span></div>
+
+        <button class="btn w-full" id="togglePassword">Sign in with Password</button>
+
+        <div class="password-box" id="passwordBox" hidden>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn primary w-full" id="passwordSignIn">Sign in</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row between">
+          <span class="muted tiny">Redirect:</span>
+          <span class="mono tiny" id="redirectLabel">—</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Demo funnel • Auth step</div>
+      <div class="muted">Local-only login simulation</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

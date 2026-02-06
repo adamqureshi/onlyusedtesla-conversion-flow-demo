@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout • OnlyUsedTesla Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="checkout">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Checkout (Demo)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="create-ad.html">Create Ad</a>
+        <a class="nav-link" href="packages.html">Packages</a>
+        <a class="nav-link active" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Checkout</h1>
+      <p class="muted">
+        This step shows the order summary and then opens your existing checkout demo page for payment.
+      </p>
+    </div>
+
+    <div class="progress" aria-label="Progress">
+      <div class="progress-item done">
+        <div class="dot"></div>
+        <div class="label">Ad details</div>
+      </div>
+      <div class="progress-item done">
+        <div class="dot"></div>
+        <div class="label">Package</div>
+      </div>
+      <div class="progress-item active">
+        <div class="dot"></div>
+        <div class="label">Checkout</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="card">
+        <h2 class="card-title">Order details</h2>
+
+        <div class="row between">
+          <div>
+            <div class="muted tiny">Selected package</div>
+            <div class="strong" id="pkgName">—</div>
+          </div>
+          <div class="price-lg" id="pkgPrice">$—</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label for="billingEmail">Billing email</label>
+          <input id="billingEmail" type="email" placeholder="name@email.com" />
+          <div class="hint">Pulled from your sign-in email (demo).</div>
+        </div>
+
+        <div class="field">
+          <label for="promo">Promo code (placeholder)</label>
+          <input id="promo" type="text" placeholder="e.g. SAVE10" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="stack">
+          <button class="btn primary" id="openCheckoutDemo">Pay now (opens checkout demo)</button>
+          <button class="btn" id="simulatePaid">Simulate payment success</button>
+        </div>
+
+        <div class="fineprint">
+          Checkout demo URL: <span class="mono">https://adamqureshi.com/onlyusedtesla-checkout-demo/</span>
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <h2 class="card-title">Listing summary</h2>
+        <div class="summary" id="listingSummary">
+          <div class="muted">Loading…</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="small-title">What your devs should wire</h3>
+        <ul class="list tight">
+          <li>Create listing draft on submit</li>
+          <li>Attach package SKU to checkout session</li>
+          <li>Redirect to Stripe / payment provider</li>
+          <li>On success webhook: mark listing as paid + publish</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Demo funnel • Final step</div>
+      <div class="muted">Payment is simulated</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

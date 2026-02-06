@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Packages • OnlyUsedTesla Demo</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="packages">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div class="brand-text">
+          <div class="brand-name">ONLY USED TESLA</div>
+          <div class="brand-sub">Choose Package (Demo)</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="create-ad.html">Create Ad</a>
+        <a class="nav-link active" href="packages.html">Packages</a>
+        <a class="nav-link" href="checkout.html">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="user-chip" id="userChip" aria-live="polite"></span>
+        <a class="link-muted" href="#" id="resetDemo">Reset demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Choose your ad package</h1>
+      <p class="muted">This is where the user commits to a paid upgrade. Keep it simple, clear, and value-driven.</p>
+    </div>
+
+    <div class="progress" aria-label="Progress">
+      <div class="progress-item done">
+        <div class="dot"></div>
+        <div class="label">Ad details</div>
+      </div>
+      <div class="progress-item active">
+        <div class="dot"></div>
+        <div class="label">Package</div>
+      </div>
+      <div class="progress-item">
+        <div class="dot"></div>
+        <div class="label">Checkout</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="packages">
+        <label class="package card" for="pkgBasic">
+          <input type="radio" name="pkg" id="pkgBasic" value="basic" />
+          <div class="package-main">
+            <div class="row between">
+              <div>
+                <div class="package-title">Basic</div>
+                <div class="muted tiny">Good for testing</div>
+              </div>
+              <div class="package-price">$0</div>
+            </div>
+            <ul class="list tight">
+              <li>Standard listing</li>
+              <li>7 days live</li>
+              <li>Email support</li>
+            </ul>
+          </div>
+        </label>
+
+        <label class="package card" for="pkgFeatured">
+          <input type="radio" name="pkg" id="pkgFeatured" value="featured" />
+          <div class="package-main">
+            <div class="row between">
+              <div>
+                <div class="package-title">Featured</div>
+                <div class="muted tiny">Most popular</div>
+              </div>
+              <div class="package-price">$49</div>
+            </div>
+            <ul class="list tight">
+              <li>Featured placement</li>
+              <li>14 days live</li>
+              <li>Priority support</li>
+            </ul>
+          </div>
+        </label>
+
+        <label class="package card" for="pkgPremium">
+          <input type="radio" name="pkg" id="pkgPremium" value="premium" />
+          <div class="package-main">
+            <div class="row between">
+              <div>
+                <div class="package-title">Premium</div>
+                <div class="muted tiny">Maximum exposure</div>
+              </div>
+              <div class="package-price">$99</div>
+            </div>
+            <ul class="list tight">
+              <li>Top-of-page boost</li>
+              <li>30 days live</li>
+              <li>Featured + Premium badge</li>
+            </ul>
+          </div>
+        </label>
+
+        <div class="actions">
+          <a class="btn" href="create-ad.html">Back</a>
+          <button class="btn primary" id="toCheckout">Continue to Checkout</button>
+        </div>
+
+        <div class="fineprint">
+          If the user isn’t signed in yet, we’ll ask for email first and then return here.
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <h2 class="card-title">Your listing</h2>
+        <div class="summary" id="listingSummary">
+          <div class="muted">No draft yet. Start on the Create Ad page.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 class="small-title">Microcopy to test</h3>
+        <p class="muted">
+          Consider adding reassurance like: “You won’t be charged until you publish.”
+          Also test showing the “Featured” plan pre-selected to reduce choice paralysis.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Demo funnel • Step 2 of 3</div>
+      <div class="muted">Package stored locally</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
